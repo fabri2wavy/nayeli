@@ -43,7 +43,7 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({ onContinue }
     }, 1000);
 
     // Notificar discretamente si abrió y vio esta sección
-    sendTelegramNotification("Viendo sección del 25", timeLeft.isArrived ? "El 25 ya llegó" : "Cuenta regresiva activa");
+    sendTelegramNotification("Viendo sección del 01 de Diciembre", timeLeft.isArrived ? "El 1ro de Diciembre ya llegó (Nota desbloqueada)" : "Cuenta regresiva activa hasta las 00:00");
 
     return () => clearInterval(timer);
   }, []);
@@ -119,9 +119,17 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({ onContinue }
           )}
 
           {/* Nota íntima */}
-          <p className="text-sm text-[#7A6A5E] leading-relaxed max-w-md mx-auto italic font-serif">
-            “{timeLeft.isArrived ? cfg.arrivedNote : cfg.beforeNote}”
-          </p>
+          <div className="text-sm text-[#7A6A5E] leading-relaxed max-w-md mx-auto italic font-serif space-y-3 text-center">
+            {timeLeft.isArrived ? (
+              cfg.arrivedNote.split("\n\n").map((parrafo, i) => (
+                <p key={i} className={parrafo.includes("📍") ? "not-italic font-sans font-medium bg-[#8C6D53]/10 py-2.5 px-4 rounded-xl text-[#2C221E] my-3 border border-[#8C6D53]/20" : ""}>
+                  {parrafo}
+                </p>
+              ))
+            ) : (
+              <p>“{cfg.beforeNote}”</p>
+            )}
+          </div>
 
           {/* Botón para continuar hacia los recuerdos */}
           {onContinue && (

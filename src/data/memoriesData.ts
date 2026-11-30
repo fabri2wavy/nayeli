@@ -254,16 +254,17 @@ export const CINEMA_GIFT_CONFIG = {
   continueButtonText: "Ver mi cápsula de recuerdos",
 };
 
-// 7. CUENTA REGRESIVA Y NOTA ESPECIAL DEL 25
+// 7. CUENTA REGRESIVA Y NOTA ESPECIAL DEL 01 DE DICIEMBRE
 export const SPECIAL_DATE_CONFIG = {
   enabled: true,
-  // 25 de Noviembre de 2026 a las 00:00 (Hora Bolivia: UTC-4)
-  targetDate: "2026-11-25T00:00:00-04:00",
-  tag: "25 de Noviembre • Nuestra Fecha",
-  beforeTitle: "Falta poco para el 25...",
-  beforeNote: "Aunque hoy los días tengan otro ritmo y estemos en silencio, el 25 siempre tendrá su propio lugar en mi memoria. Solo quería que supieras que no lo olvido.",
-  arrivedTitle: "Hoy es 25...",
-  arrivedNote: "Un mes más desde aquel día en que todo empezó. No necesito decir mucho más: gracias por todo lo que fuimos y por cada recuerdo que guardo con cariño. Te deseo un día bonito y en paz.",
+  // 1 de Diciembre de 2026 a las 00:00 (Hora Bolivia: UTC-4)
+  targetDate: "2026-12-01T00:00:00-04:00",
+  tag: "1 de Diciembre • Hasta pronto",
+  beforeTitle: "Falta poco para que empiece diciembre...",
+  beforeNote: "Antes de desaparecer y desconectarme por este tiempo, quería cumplir con lo último que te prometí. A la medianoche sabrás de qué se trata.",
+  arrivedTitle: "Llegó diciembre...",
+  arrivedNote:
+    "La próxima semana me voy a Guayaramerín y sé que por este tiempo no podre buscarte, ni hablarte. No te escribiré para desearte Feliz Navidad, ni te llamaré en Año Nuevo; prometí darte tu espacio y esta vez voy a cumplirlo de verdad.\n\nTe preparé un detalle físico que quiero dejar en tus manos hoy. No es para pedirte que vuelvas, ni para quitarte tiempo; literalmente son 2 minutos:\n\n📍 Lugar: Plaza San Pedro\n ⏰ Hora: Hoy a las 5:00 pm \n\nSi puedes pasar un ratito, te lo entrego y me voy. Y si estás muy ocupada con tus exámenes o prefieres no salir, avísame con toda confianza y te lo mando por delivery a tu puerta.\n\nEs simplemente para que, si en algún momento de este mes me extrañas o tienes un día pesado, puedas abrir una ventana y saber que desde lejos siempre te deseé lo mejor.\n\nHasta pronto.",
 };
 
 // 8. LA CARTA FINAL Y EL ANILLO (PANTALLA 5)
