@@ -1,10 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AUTH_CONFIG, MUSIC_CONFIG, CINEMA_GIFT_CONFIG } from "./data/memoriesData";
+import { ArrowLeft } from "lucide-react";
+import {
+  AUTH_CONFIG,
+  MUSIC_CONFIG,
+  CINEMA_GIFT_CONFIG,
+  LOADING_SCREEN_CONFIG,
+} from "./data/memoriesData";
 import { LockScreen } from "./components/LockScreen";
+import { LoadingScreen } from "./components/LoadingScreen";
 import { GiftReveal } from "./components/GiftReveal";
 import { FloatingMusicPlayer } from "./components/FloatingMusicPlayer";
-import { PrologueSection } from "./components/PrologueSection";
 import { TimelineSection } from "./components/TimelineSection";
 import { PolaroidGallery } from "./components/PolaroidGallery";
 import { CountdownSection } from "./components/CountdownSection";
@@ -14,6 +20,8 @@ import { sendTelegramNotification } from "./utils/telegramNotifier";
 
 export function App() {
   const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
+  // Si LOADING_SCREEN_CONFIG.enabled es true, empezamos directo en la pantalla de carga sin pedir login
+  const [wantsArchive, setWantsArchive] = useState<boolean>(!LOADING_SCREEN_CONFIG.enabled);
   const [showGift, setShowGift] = useState<boolean>(false);
   const [giftDismissed, setGiftDismissed] = useState<boolean>(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState<boolean>(false);
@@ -25,12 +33,21 @@ export function App() {
       const saved = localStorage.getItem(AUTH_CONFIG.storageKey);
       if (saved === "true") {
         setIsUnlocked(true);
+      }
+
+      if (LOADING_SCREEN_CONFIG.enabled) {
+        sendTelegramNotification(
+          "Visita a la Pantalla de Carga",
+          saved === "true"
+            ? "Dispositivo reconocido (sesión guardada)"
+            : "Dispositivo sin sesión iniciada"
+        );
+      } else if (saved === "true") {
         sendTelegramNotification("Visita a la Cápsula", "Usuario ya autenticado previamente");
       } else {
         sendTelegramNotification("Visita a la Pantalla de Bloqueo", "Alguien cargó la página");
       }
 
-      // Si el regalo de cine está habilitado, mostrarlo
       if (CINEMA_GIFT_CONFIG.enabled && saved === "true") {
         setShowGift(true);
       }
@@ -84,6 +101,19 @@ export function App() {
     }
   };
 
+  const handleOpenArchive = () => {
+    setWantsArchive(true);
+    if (isUnlocked) {
+      startMusic();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackToLoading = () => {
+    setWantsArchive(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleUnlock = () => {
     try {
       localStorage.setItem(AUTH_CONFIG.storageKey, "true");
@@ -91,9 +121,9 @@ export function App() {
       // Ignorar errores de almacenamiento
     }
     setIsUnlocked(true);
-    sendTelegramNotification("Cápsula Desbloqueada", "Introdujo usuario y fecha correctamente");
+    setWantsArchive(true);
+    sendTelegramNotification("Cápsula Desbloqueada", "Introdujo usuario y fecha correctamente para entrar al Archivo");
 
-    // Si el regalo está activo, mostrarlo en lugar de ir directo a la cápsula
     if (CINEMA_GIFT_CONFIG.enabled) {
       setShowGift(true);
     } else {
@@ -116,6 +146,7 @@ export function App() {
     }
     pauseMusic();
     setIsUnlocked(false);
+    setWantsArchive(!LOADING_SCREEN_CONFIG.enabled);
     setShowGift(false);
     setGiftDismissed(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -128,15 +159,55 @@ export function App() {
     }
   };
 
-  // Determinar qué pantalla mostrar
-  const showGiftScreen = isUnlocked && showGift && CINEMA_GIFT_CONFIG.enabled && !giftDismissed;
-  const showCapsule = isUnlocked && !showGiftScreen;
+  // Lógica de pantallas:
+  // 1. Si LOADING_SCREEN_CONFIG.enabled y aún no tocó "Archivo" -> Pantalla de Carga directa (sin login)
+  // 2. Si tocó "Archivo" y NO está logueada -> LockScreen
+  // 3. Si tocó "Archivo" y SÍ está logueada -> Cápsula (o Gift si estuviera activo)
+  const showLoadingScreen = LOADING_SCREEN_CONFIG.enabled && !wantsArchive;
+  const showLockScreen = !showLoadingScreen && !isUnlocked;
+  const showGiftScreen =
+    !showLoadingScreen && isUnlocked && showGift && CINEMA_GIFT_CONFIG.enabled && !giftDismissed;
+  const showCapsule = !showLoadingScreen && isUnlocked && !showGiftScreen;
 
   return (
     <div className="min-h-screen w-full paper-grain text-[#2C221E] relative selection:bg-[#D4C3B3]/50">
       <AnimatePresence mode="wait">
-        {!isUnlocked ? (
-          <LockScreen key="lock-screen" onUnlock={handleUnlock} />
+        {showLoadingScreen ? (
+          <motion.div
+            key="loading-screen"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <LoadingScreen
+              isMusicPlaying={isMusicPlaying}
+              onToggleMusic={toggleMusic}
+              onOpenArchive={handleOpenArchive}
+            />
+          </motion.div>
+        ) : showLockScreen ? (
+          <motion.div
+            key="lock-screen-wrapper"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="relative"
+          >
+            {LOADING_SCREEN_CONFIG.enabled && (
+              <div className="fixed top-4 left-4 z-40">
+                <button
+                  type="button"
+                  onClick={handleBackToLoading}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF8F5]/90 hover:bg-[#FAF8F5] border border-[#E2D9C8] text-xs text-[#7A6A5E] hover:text-[#2C221E] shadow-sm backdrop-blur-md transition-all"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>{LOADING_SCREEN_CONFIG.backToLoadingText}</span>
+                </button>
+              </div>
+            )}
+            <LockScreen onUnlock={handleUnlock} />
+          </motion.div>
         ) : showGiftScreen ? (
           <motion.div
             key="gift-screen"
@@ -156,13 +227,27 @@ export function App() {
             transition={{ duration: 1.1, ease: "easeInOut" }}
             className="relative"
           >
+            {/* Botón flotante arriba a la izquierda para volver a la pantalla de carga */}
+            {LOADING_SCREEN_CONFIG.enabled && (
+              <div className="fixed top-4 left-4 z-40">
+                <button
+                  type="button"
+                  onClick={handleBackToLoading}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF8F5]/90 hover:bg-[#FAF8F5] border border-[#E2D9C8] text-xs text-[#7A6A5E] hover:text-[#2C221E] shadow-sm backdrop-blur-md transition-all"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>{LOADING_SCREEN_CONFIG.backToLoadingText}</span>
+                </button>
+              </div>
+            )}
+
             {/* Controlador de Música Flotante */}
             <FloatingMusicPlayer
               isPlaying={isMusicPlaying}
               onToggle={toggleMusic}
             />
 
-            {/* Pantalla 1: Nuestra Fecha (25 de Noviembre) */}
+            {/* Pantalla 1: Nuestra Fecha / Despedida de Diciembre */}
             <CountdownSection onContinue={scrollToTimeline} />
 
             {/* Divisor sutil */}

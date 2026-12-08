@@ -267,7 +267,25 @@ export const SPECIAL_DATE_CONFIG = {
     "La próxima semana me voy a Guayaramerín y sé que por este tiempo no podre buscarte, ni hablarte. No te escribiré para desearte Feliz Navidad, ni te llamaré en Año Nuevo; prometí darte tu espacio y esta vez voy a cumplirlo de verdad.\n\nTe preparé un detalle físico que quiero dejar en tus manos hoy. No es para pedirte que vuelvas, ni para quitarte tiempo; literalmente son 2 minutos:\n\n📍 Lugar: Plaza San Pedro\n ⏰ Hora: Hoy a las 5:00 pm \n\nSi puedes pasar un ratito, te lo entrego y me voy. Y si estás muy ocupada con tus exámenes o prefieres no salir, avísame con toda confianza y te lo mando por delivery a tu puerta.\n\nEs simplemente para que, si en algún momento de este mes me extrañas o tienes un día pesado, puedas abrir una ventana y saber que desde lejos siempre te deseé lo mejor.\n\nHasta pronto.",
 };
 
-// 8. LA CARTA FINAL Y EL ANILLO (PANTALLA 5)
+// 8. PANTALLA DE CARGA / MODO PAUSA ("HASTA PRONTO")
+export const LOADING_SCREEN_CONFIG = {
+  enabled: true, // En true muestra la pantalla de carga estilo videojuego al entrar
+  statusLabel: "LOADING...",
+  seasonTag: "Te ame, te amo y te amarè • Hasta pronto",
+  archiveButtonText: "Archivo",
+  backToLoadingText: "Volver a pantalla de carga",
+  slideDurationMs: 5500, // Tiempo de cada foto en milisegundos
+  phrases: [
+    "Algunos capítulos no se cierran de golpe; solo quedan cargando en silencio...",
+    "A las 11:11 el deseo sigue siendo el mismo: que seas inmensamente feliz.",
+    "577 días de racha, dos cajas de pizza y tu sonrisa con un helado Dolce.",
+    "Lejos en el mapa por un tiempo, pero deseándote paz en cada paso.",
+    "Hay recuerdos que no necesitan mensajes diarios para seguir intactos.",
+    "Un 'hasta pronto' dicho con el corazón tranquilo.",
+  ],
+};
+
+// 9. LA CARTA FINAL Y EL ANILLO (PANTALLA 5)
 export const FINAL_LETTER_CONFIG = {
   sectionTag: "Epílogo • El Anillo",
   title: "El significado de lo que hoy tienes en tus manos",
