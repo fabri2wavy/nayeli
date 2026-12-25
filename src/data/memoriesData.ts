@@ -271,10 +271,25 @@ export const SPECIAL_DATE_CONFIG = {
 export const LOADING_SCREEN_CONFIG = {
   enabled: true, // En true muestra la pantalla de carga estilo videojuego al entrar
   statusLabel: "LOADING...",
-  seasonTag: "Te ame, te amo y te amarè • Hasta pronto",
+  seasonTag: "Te amé, te amo y te amaré • Hasta pronto",
   archiveButtonText: "Archivo",
   backToLoadingText: "Volver a pantalla de carga",
   slideDurationMs: 5500, // Tiempo de cada foto en milisegundos
+  christmasLetter: {
+    enabled: true,
+    title: "Feliz Navidad, Nayeli",
+    openText: "Abrir carta",
+    date: "25 de diciembre",
+    paragraphs: [
+      "Ojalá estés pasando una linda noche con la familia, charlando de la vida en la mesa.",
+      "La distancia nunca nos dejó pasar una Navidad juntos. Y mira que me imaginé mil veces cómo sería buscarte entre todos a las doce y darte el primer abrazo.",
+      "Me muero de ganas de escribirte o llamarte para decirte cuánto te amo y cuánto extraño estar contigo. Pero te prometí darte tranquiliad y voy a cumplirlo. Por eso te dejo ese abrazo aquí, entre estas líneas.",
+      "Esta Navidad, como cada vez que veo las 11:11, pido que seas muy feliz, aunque ya no sea conmigo.",
+      "Sabes, este 25 para mi significa muchas cosas, nuestro mes, un 25 nunca sera igual sin ti, pero también es un recordatorio de que la vida sigue y que hay que aprender a soltar con amor.",
+      "Gracias por compartir un pedacito de tu vida conmigo.",
+    ],
+    closing: "Te amé, te amo y te amaré por siempre, mi bebé.",
+  },
   phrases: [
     "Algunos capítulos no se cierran de golpe; solo quedan cargando en silencio...",
     "A las 11:11 el deseo sigue siendo el mismo: que seas inmensamente feliz.",

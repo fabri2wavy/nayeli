@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Archive, Volume2, VolumeX, Sparkles } from "lucide-react";
 import { GALLERY_PHOTOS, LOADING_SCREEN_CONFIG } from "../data/memoriesData";
 import { sendTelegramNotification } from "../utils/telegramNotifier";
+import { ChristmasLetter } from "./ChristmasLetter";
 
 interface LoadingScreenProps {
   isMusicPlaying: boolean;
@@ -17,25 +18,28 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
 }) => {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isReading, setIsReading] = useState(false);
   const cfg = LOADING_SCREEN_CONFIG;
 
   // Rotación automática de fotos
   useEffect(() => {
+    if (isReading) return;
     const timer = setInterval(() => {
       setPhotoIndex((prev) => (prev + 1) % GALLERY_PHOTOS.length);
     }, cfg.slideDurationMs);
 
     return () => clearInterval(timer);
-  }, [cfg.slideDurationMs]);
+  }, [cfg.slideDurationMs, isReading]);
 
   // Rotación automática de frases estilo pantalla de carga
   useEffect(() => {
+    if (isReading) return;
     const phraseTimer = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % cfg.phrases.length);
     }, 6500);
 
     return () => clearInterval(phraseTimer);
-  }, [cfg.phrases.length]);
+  }, [cfg.phrases.length, isReading]);
 
   const currentPhoto = GALLERY_PHOTOS[photoIndex];
 
@@ -48,7 +52,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 w-full h-full bg-[#181210] text-[#FAF8F5] overflow-hidden select-none flex flex-col justify-between">
+    <div className="loading-screen fixed inset-0 w-full h-full bg-[#181210] text-[#FAF8F5] overflow-x-hidden overflow-y-auto select-none flex flex-col justify-between">
       {/* Fondo ambiental difuminado que respira con los colores de la foto actual */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -57,7 +61,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           animate={{ opacity: 0.28 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.6, ease: "easeInOut" }}
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <img
             src={currentPhoto.imageUrl}
@@ -72,10 +76,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(14,10,8,0.85)_100%)]" />
 
       {/* BARRA SUPERIOR: Etiqueta sutil y botón pequeño discreto al archivo */}
-      <header className="relative z-20 w-full px-5 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#D4C3B3]/70">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#D4C3B3] animate-pulse" />
-          <span>{cfg.seasonTag}</span>
+      <header className="relative z-20 w-full px-5 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.12em] min-[360px]:tracking-[0.24em] text-[#D4C3B3]/70">
+          <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#D4C3B3] animate-pulse" />
+          <span className="text-balance">{cfg.seasonTag}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -106,8 +110,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
       </header>
 
       {/* CENTRO: Carrusel de nuestras imágenes estilo showcase / loading screen */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-4">
-        <div className="relative w-full max-w-[310px] sm:max-w-[360px] aspect-[4/5] rounded-2xl overflow-hidden border border-[#D4C3B3]/25 shadow-[0_25px_70px_rgba(0,0,0,0.75)] bg-[#221A17]">
+      <main className="relative z-10 flex-1 min-h-[320px] flex flex-col items-center justify-center px-5 py-4">
+        <div className="loading-photo relative w-full min-h-0 max-w-[310px] sm:max-w-[360px] aspect-[4/5] rounded-2xl overflow-hidden border border-[#D4C3B3]/25 shadow-[0_25px_70px_rgba(0,0,0,0.75)] bg-[#221A17]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPhoto.id}
@@ -126,7 +130,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
                 className="w-full h-full object-cover sepia-[0.08]"
               />
               {/* Sombra inferior sutil para leer la fecha/caption */}
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#120D0B]/90 via-[#120D0B]/40 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#120D0B]/90 via-[#120D0B]/60 to-transparent" />
             </motion.div>
           </AnimatePresence>
 
@@ -140,7 +144,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="text-[9px] uppercase tracking-[0.22em] text-[#D4C3B3]/80 block">
+                <span className="text-[9px] uppercase tracking-[0.22em] text-[#F2E6D9]/90 block">
                   {currentPhoto.date}
                 </span>
                 <p className="font-serif italic text-base sm:text-lg text-[#FAF8F5]/95 leading-snug mt-0.5">
@@ -152,7 +156,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         </div>
 
         {/* Indicadores minimalistas de las 6 fotos */}
-        <div className="flex items-center gap-1.5 mt-4">
+        <div className="loading-dots flex shrink-0 items-center gap-1.5 mt-4">
           {GALLERY_PHOTOS.map((photo, idx) => (
             <button
               key={photo.id}
@@ -167,6 +171,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
             />
           ))}
         </div>
+
+        {cfg.christmasLetter.enabled && <ChristmasLetter onOpenChange={setIsReading} />}
       </main>
 
       {/* ESQUINA INFERIOR IZQUIERDA: HUD estilo Fortnite ("LOADING..." + barra + frases) */}
