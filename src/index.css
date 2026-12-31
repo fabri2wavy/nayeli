@@ -41,13 +41,20 @@
   transform: rotateY(180deg);
 }
 
-/* En horizontal, la foto queda junto al sobre y al indicador de carga. */
+@media (max-height: 720px) {
+  .loading-letters { margin-top: 0.875rem; gap: 0.5rem; }
+  .loading-letters > button { padding: 0.375rem 0.75rem; gap: 0.625rem; }
+  .loading-letters .letter-envelope { width: clamp(3rem, 9vh, 4rem); }
+  .loading-letters .letter-cover-title { font-size: clamp(1.125rem, 3.2vh, 1.375rem); }
+}
+
+/* En horizontal, la foto queda junto a las cartas y al indicador de carga. */
 @media (orientation: landscape) and (max-height: 540px) {
-  .loading-screen:has(.christmas-letter) {
+  .loading-screen:has(.loading-letters) {
     display: grid;
     grid-template:
       "top top" auto
-      "photo letter" minmax(7rem, 1fr)
+      "photo letters" minmax(min-content, 1fr)
       "photo status" auto
       "dots status" auto
       / minmax(0, 20rem) minmax(0, 22.5rem);
@@ -57,21 +64,21 @@
     padding: 0.75rem 1.25rem;
   }
 
-  .loading-screen:has(.christmas-letter) > header { grid-area: top; padding: 0; }
-  .loading-screen:has(.christmas-letter) > main { display: contents; }
-  .loading-screen:has(.christmas-letter) > main > * { z-index: 10; }
-  .loading-screen:has(.christmas-letter) .loading-photo { grid-area: photo; height: 100%; }
-  .loading-screen:has(.christmas-letter) .loading-dots { grid-area: dots; margin: 0; }
-  .loading-screen:has(.christmas-letter) > main > button { grid-area: letter; margin: 0; align-self: center; }
-  .loading-screen:has(.christmas-letter) > footer { grid-area: status; padding: 0; }
+  .loading-screen:has(.loading-letters) > header { grid-area: top; padding: 0; }
+  .loading-screen:has(.loading-letters) > main { display: contents; }
+  .loading-screen:has(.loading-letters) > main > * { z-index: 10; }
+  .loading-screen:has(.loading-letters) .loading-photo { grid-area: photo; height: 100%; }
+  .loading-screen:has(.loading-letters) .loading-dots { grid-area: dots; margin: 0; }
+  .loading-letters { grid-area: letters; margin: 0; align-self: center; }
+  .loading-screen:has(.loading-letters) > footer { grid-area: status; padding: 0; }
 }
 
-.christmas-letter-body {
+.letter-body {
   mask-image: linear-gradient(transparent, black 0.5rem, black calc(100% - 1.25rem), transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .christmas-letter[open] {
+  .letter-dialog[open] {
     animation: unfold-letter 360ms ease-out;
   }
 

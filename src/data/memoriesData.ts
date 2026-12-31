@@ -20,6 +20,16 @@ export interface GalleryPhoto {
   rotation: number; // Ligera inclinación estética en grados (-3 a 3)
 }
 
+export interface CapsuleLetter {
+  id: string;
+  enabled: boolean;
+  theme: "christmas" | "midnight";
+  title: string;
+  date: string;
+  paragraphs: string[];
+  closing: string;
+}
+
 // 1. CREDENCIALES Y TEXTOS DEL CANDADO (PANTALLA 1)
 export const AUTH_CONFIG = {
   recipientName: "Para Nayeli",
@@ -275,21 +285,41 @@ export const LOADING_SCREEN_CONFIG = {
   archiveButtonText: "Archivo",
   backToLoadingText: "Volver a pantalla de carga",
   slideDurationMs: 5500, // Tiempo de cada foto en milisegundos
-  christmasLetter: {
-    enabled: true,
-    title: "Feliz Navidad, Nayeli",
-    openText: "Abrir carta",
-    date: "25 de diciembre",
-    paragraphs: [
-      "Ojalá estés pasando una linda noche con la familia, charlando de la vida en la mesa.",
-      "La distancia nunca nos dejó pasar una Navidad juntos. Y mira que me imaginé mil veces cómo sería buscarte entre todos a las doce y darte el primer abrazo.",
-      "Me muero de ganas de escribirte o llamarte para decirte cuánto te amo y cuánto extraño estar contigo. Pero te prometí darte tranquiliad y voy a cumplirlo. Por eso te dejo ese abrazo aquí, entre estas líneas.",
-      "Esta Navidad, como cada vez que veo las 11:11, pido que seas muy feliz, aunque ya no sea conmigo.",
-      "Sabes, este 25 para mi significa muchas cosas, nuestro mes, un 25 nunca sera igual sin ti, pero también es un recordatorio de que la vida sigue y que hay que aprender a soltar con amor.",
-      "Gracias por compartir un pedacito de tu vida conmigo.",
-    ],
-    closing: "Te amé, te amo y te amaré por siempre, mi bebé.",
-  },
+  openLetterText: "Abrir carta",
+  letters: [
+    {
+      id: "navidad-2026",
+      enabled: true,
+      theme: "christmas",
+      title: "Feliz Navidad, Nayeli",
+      date: "25 de diciembre",
+      paragraphs: [
+        "Ojalá estés pasando una linda noche con la familia, charlando de la vida en la mesa.",
+        "La distancia nunca nos dejó pasar una Navidad juntos. Y mira que me imaginé mil veces cómo sería buscarte entre todos a las doce y darte el primer abrazo.",
+        "Me muero de ganas de escribirte o llamarte para decirte cuánto te amo y cuánto extraño estar contigo. Pero te prometí darte tranquiliad y voy a cumplirlo. Por eso te dejo ese abrazo aquí, entre estas líneas.",
+        "Esta Navidad, como cada vez que veo las 11:11, pido que seas muy feliz, aunque ya no sea conmigo.",
+        "Sabes, este 25 para mi significa muchas cosas, nuestro mes, un 25 nunca sera igual sin ti, pero también es un recordatorio de que la vida sigue y que hay que aprender a soltar con amor.",
+        "Gracias por compartir un pedacito de tu vida conmigo.",
+      ],
+      closing: "Te amé, te amo y te amaré por siempre, mi bebé.",
+    },
+    {
+      id: "anio-nuevo-2027",
+      enabled: true,
+      theme: "midnight",
+      title: "Feliz Año Nuevo",
+      date: "31 de diciembre",
+      paragraphs: [
+        "Nayeli, ¿sabes qué se me hace raro? Que mañana, cuando diga «el año pasado», voy a estar hablando de un año en el que todavía éramos tú y yo.",
+        "Te extraño. A veces, cuando veo algo que me da risa, todavía pienso «esto se lo tengo que contar». Me pregunto si a ti también te pasa de vez en cuando.",
+        "Hoy me dieron ganas de escribirte y vine a hacerlo aquí. Si algún día lees esto, ojalá te saque una sonrisa. Y si se queda guardado en esta cápsula, también está bien. A mí ya me hizo bien escribirlo.",
+        "Ojalá en 2027 puedas decir muchas veces «lo logré». Y cuando den las doce, voy a pedir para mí un poquito de esa paz que tanto te deseo.",
+        "Mi deseo de las doces es que seas inmensamente feliz, aunque ya no sea a mi lado. Que la vida te regale momentos que te hagan sonreír y que siempre recuerdes lo valiosa que eres.",
+        "Y si nuestros caminos se vuelven a encontrar en este 2027, agradeceré que la vida nos haya dado otra oportunidad",
+      ],
+      closing: "Brindo por ti, por mí y por lo bonito que fue ser nosotros.",
+    },
+  ] satisfies CapsuleLetter[],
   phrases: [
     "Algunos capítulos no se cierran de golpe; solo quedan cargando en silencio...",
     "A las 11:11 el deseo sigue siendo el mismo: que seas inmensamente feliz.",

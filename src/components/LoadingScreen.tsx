@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Archive, Volume2, VolumeX, Sparkles } from "lucide-react";
-import { GALLERY_PHOTOS, LOADING_SCREEN_CONFIG } from "../data/memoriesData";
+import { GALLERY_PHOTOS, LOADING_SCREEN_CONFIG, type CapsuleLetter } from "../data/memoriesData";
 import { sendTelegramNotification } from "../utils/telegramNotifier";
-import { ChristmasLetter } from "./ChristmasLetter";
+import { LoadingLetters } from "./LoadingLetters";
 
 interface LoadingScreenProps {
   isMusicPlaying: boolean;
@@ -18,7 +18,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
 }) => {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isReading, setIsReading] = useState(false);
+  const [activeLetter, setActiveLetter] = useState<CapsuleLetter | null>(null);
+  const isReading = activeLetter !== null;
   const cfg = LOADING_SCREEN_CONFIG;
 
   // Rotación automática de fotos
@@ -110,8 +111,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
       </header>
 
       {/* CENTRO: Carrusel de nuestras imágenes estilo showcase / loading screen */}
-      <main className="relative z-10 flex-1 min-h-[320px] flex flex-col items-center justify-center px-5 py-4">
-        <div className="loading-photo relative w-full min-h-0 max-w-[310px] sm:max-w-[360px] aspect-[4/5] rounded-2xl overflow-hidden border border-[#D4C3B3]/25 shadow-[0_25px_70px_rgba(0,0,0,0.75)] bg-[#221A17]">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-4">
+        <div className="loading-photo relative w-full flex-1 min-h-[180px] max-h-[388px] max-w-[310px] sm:max-h-[450px] sm:max-w-[360px] rounded-2xl overflow-hidden border border-[#D4C3B3]/25 shadow-[0_25px_70px_rgba(0,0,0,0.75)] bg-[#221A17]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPhoto.id}
@@ -172,7 +173,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           ))}
         </div>
 
-        {cfg.christmasLetter.enabled && <ChristmasLetter onOpenChange={setIsReading} />}
+        <LoadingLetters selected={activeLetter} onSelect={setActiveLetter} />
       </main>
 
       {/* ESQUINA INFERIOR IZQUIERDA: HUD estilo Fortnite ("LOADING..." + barra + frases) */}
